@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JK Global Gaming</title>
+  <style>
+    :root {
+      --bg: #0f0f1a;
+      --panel: #1a1a2e;
+      --accent: #00e6ff;
+      --text: #f0f0fa;
+      --muted: #b4b4c8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(180deg, var(--bg) 0%, var(--panel) 100%);
+      color: var(--text);
+      font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 560px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.4rem;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .app {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .app:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .app strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .app span { color: var(--muted); font-size: 0.9rem; }
+    footer {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>JK Global Gaming</h1>
+    <p>Small games, made carefully. UK-based independent publisher.</p>
+    <div class="apps">
+      <a class="app" href="https://jkglobalgaming.github.io/threadline/">
+        <strong>Threadline</strong>
+        <span>Drawing puzzle</span>
+      </a>
+      <a class="app" href="https://jkglobalgaming.github.io/lexicon/">
+        <strong>Lexicon</strong>
+        <span>Living word puzzle</span>
+      </a>
+      <a class="app" href="https://jkglobalgaming.github.io/echogrid/">
+        <strong>Echogrid</strong>
+        <span>Coming soon</span>
+      </a>
+    </div>
+    <footer>
+      Contact: <a href="mailto:peterthomasen97@outlook.com">peterthomasen97@outlook.com</a>
+    </footer>
+  </main>
+</body>
+</html>
