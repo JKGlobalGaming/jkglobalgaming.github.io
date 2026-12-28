@@ -237,8 +237,17 @@
   $('share').addEventListener('click', function () {
     var text = game.shareText(URL_TO_SHARE), button = this;
     function copy() {
-      if (!navigator.clipboard) return Promise.reject();
-      return navigator.clipboard.writeText(text).then(function () { button.textContent = 'Copied, ready to paste'; });
+      var modern = navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject();
+      return modern.catch(function () {
+        // Inside another site's frame the newer copy is often refused.
+        var box = document.createElement('textarea');
+        box.value = text;
+        $('result').appendChild(box);
+        box.select();
+        var ok = document.execCommand('copy');
+        box.remove();
+        if (!ok) throw new Error('copy refused');
+      }).then(function () { button.textContent = 'Copied, ready to paste'; });
     }
     // Phones get the share sheet; on a computer copying is more useful.
     var phone = navigator.share && window.matchMedia('(pointer: coarse)').matches;
