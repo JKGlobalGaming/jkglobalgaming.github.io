@@ -200,7 +200,7 @@
   $('undo').addEventListener('click', function () {
     if (!undosLeft || !game.undo()) return;
     undosLeft--;
-    say('Last word undone.');
+    say('Your board is back. New letters will be different this time.');
     setPath([]);
     save();
   });
